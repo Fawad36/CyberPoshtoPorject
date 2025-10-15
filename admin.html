@@ -1,0 +1,158 @@
+<!-- admin.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Cyber Pashto Nexus</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="cyber-body">
+    <div class="matrix-container">
+        <canvas id="matrix-canvas"></canvas>
+    </div>
+    <div class="container">
+        <header class="header glitch">
+            <h1 class="cyber-glow">Admin Dashboard</h1>
+            <nav class="nav-bar cyber-nav">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="team.html" class="nav-link">👥 Teams</a>
+                <button id="theme-toggle" class="theme-btn glitch">🎨 Pro</button>
+            </nav>
+        </header>
+
+        <!-- Add Team -->
+        <section class="cyber-card fade-in">
+            <h2 class="section-title neon-text">➕ Add New Team</h2>
+            <form id="add-team-form" class="cyber-form">
+                <div class="input-group">
+                    <label for="team-name" class="input-label">Team Name</label>
+                    <input type="text" id="team-name" placeholder="Enter Team Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="team-desc" class="input-label">Description</label>
+                    <textarea id="team-desc" placeholder="Enter Team Description" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary cyber-btn">Add Team</button>
+            </form>
+        </section>
+
+        <!-- Add Member -->
+        <section class="cyber-card fade-in">
+            <h2 class="section-title neon-text">👤 Add New Member</h2>
+            <form id="add-member-form" class="cyber-form">
+                <div class="input-group">
+                    <label for="member-name" class="input-label">Name</label>
+                    <input type="text" id="member-name" placeholder="Enter Member Name" required>
+                </div>
+                <div class="input-group">
+                    <label for="member-email" class="input-label">Email</label>
+                    <input type="email" id="member-email" placeholder="Enter Email Address" required>
+                </div>
+                <div class="input-group">
+                    <label for="member-role" class="input-label">Role</label>
+                    <select id="member-role" required>
+                        <option value="">Select Role</option>
+                        <option value="Developer">💻 Developer</option>
+                        <option value="Designer">🎨 Designer</option>
+                        <option value="Manager">👨‍💼 Manager</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="member-team" class="input-label">Team</label>
+                    <select id="member-team" required>
+                        <option value="">Select Team</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary cyber-btn">Add Member</button>
+            </form>
+        </section>
+
+        <!-- Analytics -->
+        <section class="cyber-card fade-in">
+            <h2 class="section-title neon-text">📊 Overview</h2>
+            <div class="analytics-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-value" id="total-teams">0</div>
+                    <div class="stat-label">Total Teams</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🧠</div>
+                    <div class="stat-value" id="total-members">0</div>
+                    <div class="stat-label">Total Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🟢</div>
+                    <div class="stat-value" id="available-count">0</div>
+                    <div class="stat-label">Available Members</div>
+                </div>
+            </div>
+            <canvas id="status-chart" width="400" height="200"></canvas>
+        </section>
+
+        <!-- Teams Table -->
+        <section class="cyber-card fade-in">
+            <h2 class="section-title neon-text">📋 Teams List</h2>
+            <div class="table-wrapper">
+                <table id="teams-table" class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">Team Name <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="description">Description <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="members">Member Count <span class="sort-icon">↕</span></th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Members Table -->
+        <section class="cyber-card fade-in">
+            <div class="section-header">
+                <h2 class="neon-text">👥 Members List</h2>
+                <div class="roster-controls">
+                    <input type="file" id="import-csv" accept=".csv" style="display: none;">
+                    <button onclick="document.getElementById('import-csv').click();" class="btn btn-secondary">📥 Import CSV</button>
+                    <button onclick="nexus.exportToCSV()" class="btn btn-secondary">📤 Export CSV</button>
+                    <button id="bulk-delete" class="btn btn-danger" disabled>Bulk Delete</button>
+                </div>
+            </div>
+            <div class="search-filter">
+                <input type="text" id="search-members-admin" placeholder="🔍 Search by Name or Role" class="search-input">
+            </div>
+            <div class="table-wrapper">
+                <table id="members-table" class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th><input type="checkbox" id="select-all"></th>
+                            <th class="sortable" data-sort="name">Name <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="email">Email <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="role">Role <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="team">Team <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="status">Status <span class="sort-icon">↕</span></th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Edit Modal -->
+        <div id="edit-modal" class="modal">
+            <div class="modal-content cyber-card">
+                <span class="close">&times;</span>
+                <h2 id="modal-title">Edit Item</h2>
+                <form id="edit-form">
+                    <!-- Dynamic content -->
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

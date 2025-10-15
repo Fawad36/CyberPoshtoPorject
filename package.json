@@ -1,0 +1,11 @@
+{
+  "name": "cyberpashtoproject_updated",
+  "version": "1.0.0",
+  "description": "**What this is** A simple, single-page static project (HTML, CSS, JavaScript) that implements a small **Team Management System** using **LocalStorage** for persistence.   Built to match the Cyber Pashto technical assessment requirements: Admin page, Team page, member CRUD, member status, CSV export, search, and dark-mode toggle.",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC"
+}

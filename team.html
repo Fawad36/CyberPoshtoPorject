@@ -1,0 +1,64 @@
+<!-- team.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Overview - Cyber Pashto Nexus</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="cyber-body">
+    <div class="matrix-container">
+        <canvas id="matrix-canvas"></canvas>
+    </div>
+    <div class="container">
+        <header class="header glitch">
+            <h1 class="cyber-glow">Team Overview</h1>
+            <nav class="nav-bar cyber-nav">
+                <a href="index.html" class="nav-link">🏠 Home</a>
+                <a href="admin.html" class="nav-link">⚙️ Admin</a>
+                <button id="theme-toggle" class="theme-btn glitch">🎨 Pro</button>
+            </nav>
+        </header>
+
+        <!-- Teams Grid -->
+        <section class="cyber-card fade-in" id="squads-section">
+            <h2 class="section-title neon-text">📋 All Teams</h2>
+            <div class="squad-grid" id="squads-grid"></div>
+        </section>
+
+        <!-- Team Details -->
+        <section id="squad-holo" class="cyber-card fade-in" style="display: none;">
+            <div class="section-header">
+                <h2 id="holo-title" class="neon-text"></h2>
+                <button id="back-to-grid" class="btn btn-secondary">⬅️ Back to Teams</button>
+            </div>
+            <div class="holo-desc">
+                <p id="holo-directive"></p>
+            </div>
+            <div class="section-header">
+                <h3 class="neon-text">Team Members</h3>
+            </div>
+            <div class="search-filter">
+                <input type="text" id="search-nodes" placeholder="🔍 Search by Name or Role" class="search-input">
+            </div>
+            <div class="table-wrapper">
+                <table id="nodes-table" class="cyber-table">
+                    <thead>
+                        <tr>
+                            <th class="sortable" data-sort="name">Name <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="role">Role <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="email">Email <span class="sort-icon">↕</span></th>
+                            <th class="sortable" data-sort="status">Status <span class="sort-icon">↕</span></th>
+                            <th>Update Status</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Node (if you later add backend)
+node_modules/
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+
+# Build outputs
+dist/
+build/
