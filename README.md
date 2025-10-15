@@ -45,5 +45,3 @@ Built to match the Cyber Pashto technical assessment requirements: Admin page, T
 - For production or multi-user features, you'd need a backend (Node/Express + DB). This project is frontend-only as requested.
 
 ---
-
-Good luck with the submission — agar chaho to main GitHub repo create kar ke, Hostinger deploy steps ke screenshots aur final README translation (Urdu/Hinglish) bhi add kar doon.
